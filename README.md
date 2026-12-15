@@ -16,7 +16,7 @@ Sim Loader is a lightweight Windows launcher for managing sim-racing companion a
 
 ## Download
 
-The first stable release is v1.0.0. Check the [official Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases) for availability and download the Windows x64 ZIP and its matching SHA-256 checksum.
+Download the latest stable Windows x64 ZIP and its matching SHA-256 checksum from the [official Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases/latest). Previous stable releases remain available on the Releases page.
 
 - **Platform:** Windows 11 x64 (tested).
 - **Distribution:** portable, self-contained executable; no installer or separate .NET runtime required.
@@ -52,6 +52,18 @@ The first stable release is v1.0.0. Check the [official Releases page](https://g
 - **Maintenance** — local configuration backups, filtered logs and manual update checks.
 
 Other applications can be added manually. Sim Loader is an independent utility and is not affiliated with the simulator or companion-app developers.
+
+## Steam integration (v1.0.1 or newer)
+
+Launch Sim Loader in the tray and start a configured profile directly from Steam's Play button. Set up the profile first and use the actual permanent executable path and profile name in your Steam launch options:
+
+```text
+"C:\Tools\Sim Loader\Sim Loader.exe" --start-profile "iRacing" --tray -- %command%
+```
+
+The trailing Steam arguments are ignored; Sim Loader starts the applications configured in the profile, not the original Steam command. Exit Sim Loader before pressing Play for Steam running-status tracking. If Sim Loader is already running, the profile and tray command still work, but Steam may continue to show Play. Accumulated playtime has not been independently verified.
+
+Requires v1.0.1 or newer; check [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for availability. See the [usage guide](docs/usage.md#steam-integration-v101-or-newer) for setup and restoring normal Steam launch options.
 
 ## Getting started
 

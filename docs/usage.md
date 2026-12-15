@@ -1,6 +1,6 @@
 # Sim Loader — Usage guide
 
-This guide describes Sim Loader v1.0.0. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads.
+This guide covers v1.0.0 and v1.0.1. Features requiring v1.0.1 are identified below. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads and availability.
 
 ## Profiles and App Library
 
@@ -36,9 +36,24 @@ Replace the example executable path and profile name with your own. PowerShell e
 & "C:\Tools\Sim Loader\Sim Loader.exe" --toggle-profile "iRacing"
 ```
 
-Profile names are case-insensitive. Quote names containing spaces. Commands are forwarded to the existing instance when one is running; profile commands do not force a hidden instance open. External Stop and Toggle Profile bypass interactive stop confirmation. The `--tray` modifier applies only to loader commands on a cold start and does not change saved settings. It cannot be appended to profile commands. Loader toggling exits Sim Loader without stopping profile apps.
+Profile names are case-insensitive. Quote names containing spaces. Commands are forwarded to the existing instance when one is running; profile commands do not force a hidden instance open. External Stop and Toggle Profile bypass interactive stop confirmation. For `--open` and `--toggle-loader`, the `--tray` modifier applies on a cold start. Starting in v1.0.1, `--start-profile "iRacing" --tray` also hides Sim Loader to the tray on a cold or warm launch. This option requests tray availability for the session and does not change saved startup settings. The shortcut editor offers this option for Start Profile in v1.0.1. In v1.0.0, tray modifiers are only supported by loader commands. Stop Profile and Toggle Profile do not accept `--tray`. Loader toggling exits Sim Loader without stopping profile apps.
 
 For external tools that accept an executable and arguments separately, use the executable path in the application field and the switches in the arguments field. Steam passthrough invocations whose first argument is not a Sim Loader switch are treated as normal launcher startup, not as a profile command. Do not assume that appending Steam's `%command%` also starts a profile.
+
+## Steam integration (v1.0.1 or newer)
+
+1. Create a profile containing the simulator UI and the companion apps you want to start. Review executable paths, arguments and start/stop inclusion.
+2. Keep Sim Loader in a permanent folder and fully exit its running instance.
+3. In Steam, open the game's Properties and enter the following in Launch Options, substituting your actual executable path and profile name.
+
+```text
+"C:\Tools\Sim Loader\Sim Loader.exe" --start-profile "iRacing" --tray -- %command%
+```
+
+4. Press Play. Sim Loader starts the configured profile and requests tray hiding. Your saved Start minimized setting need not be enabled.
+5. To end the session, save work, use Stop Profile as appropriate and fully exit Sim Loader from its tray menu.
+
+The explicit `--` separator before `%command%` is required. The trailing launcher payload is ignored, not executed or forwarded to the managed apps. This replaces Steam's normal launch invocation with the configured profile; it is not a universal game-launch or Steam argument passthrough mechanism. Tested with iRacing on Windows 11 x64. When Sim Loader is already running, the command still starts the profile and requests hiding, but Steam may not register the session as Running. Cold launch is recommended for Steam running-status tracking; accumulated playtime has not been independently verified. Clear the custom Steam Launch Options to return to the game's normal Steam launch behaviour.
 
 ## Backup, update and rollback
 
@@ -73,6 +88,6 @@ Use Logs to inspect operation messages and filter by severity. Copy all includes
 | Shortcut no longer works | Confirm the executable path is unchanged, or regenerate the shortcut. |
 | UI is too large | Use Ctrl+0 on the main window or the Settings scale reset. |
 | Update check is unavailable | Check network access and the Releases page. |
-| Windows displays an unrecognized-app warning | The v1.0.0 executable is unsigned. Verify the source and checksum; do not disable Windows security protections. A checksum alone does not establish publisher identity. |
+| Windows displays an unrecognized-app warning | The distributed executable is unsigned. Verify the source and checksum; do not disable Windows security protections. A checksum alone does not establish publisher identity. |
 
 For reproducible issues, include the version, Windows version, reproduction steps, expected and actual behaviour. Redact sensitive information before submitting logs or screenshots.
