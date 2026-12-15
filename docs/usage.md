@@ -1,6 +1,6 @@
 # Sim Loader — Usage guide
 
-This guide describes the v0.7.19-alpha development baseline. It is not a claim that this version is downloadable. The historical private v0.7.10-alpha package has an older interface and fewer features. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for actual availability.
+This guide describes Sim Loader v1.0.0. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads.
 
 ## Profiles and App Library
 
@@ -54,16 +54,16 @@ Active settings, logs and managed icons live in `%LOCALAPPDATA%\Sim Loader`, ind
 Example checksum command (use the actual downloaded filename):
 
 ```powershell
-Get-FileHash -LiteralPath ".\SimLoader_v0.7.10-alpha-win-x64.zip" -Algorithm SHA256
+Get-FileHash -LiteralPath ".\SimLoader_v1.0.0-win-x64.zip" -Algorithm SHA256
 ```
 
 Compare the complete reported hash with the official corresponding checksum. Configuration backups use the `.slbackup` extension. Import replaces the active configuration; export your current configuration first. Older builds can discard settings they do not understand even when the schema number is unchanged. For rollback, keep the matching earlier configuration backup and executable.
 
-Manual Check for Updates is in **Settings → Maintenance → Updates**. A newer compatible release can be opened in the browser; the app does not download or install it. Private release endpoints may be unavailable without authentication.
+Manual Check for Updates is in **Settings → Maintenance → Updates**. A newer compatible release can be opened in the browser; the app does not download or install it. An update check requires internet access to the official GitHub release endpoint.
 
 ## Logs and troubleshooting
 
-Use Logs to inspect operation messages and filter by severity. Copy all includes entries hidden by the active filter; Copy visible copies matching entries. Clear view clears only the in-memory view, not the saved log files. Redact sensitive paths and other personal details before sharing logs.
+Use Logs to inspect operation messages and filter by severity. Copy all includes entries hidden by the active filter; Copy visible copies matching entries. Clear view clears only the in-memory view, not the saved log files. The in-memory log holds up to 500 entries. Daily log writes are capped at 5 MiB per file, and dated logs outside the most recent 30 calendar days are pruned at startup. Redact sensitive paths and other personal details before sharing logs.
 
 | Symptom | What to check |
 | --- | --- |
@@ -72,7 +72,7 @@ Use Logs to inspect operation messages and filter by severity. Copy all includes
 | Closing the window leaves the launcher running | Check close-to-tray settings and use tray Exit for a full exit. |
 | Shortcut no longer works | Confirm the executable path is unchanged, or regenerate the shortcut. |
 | UI is too large | Use Ctrl+0 on the main window or the Settings scale reset. |
-| Update check is unavailable | Check network access and the Releases page; private prerelease access may be restricted. |
-| Windows displays an unrecognized-app warning | Alpha builds are unsigned. Verify the source and checksum; do not disable Windows security protections. A checksum alone does not establish publisher identity. |
+| Update check is unavailable | Check network access and the Releases page. |
+| Windows displays an unrecognized-app warning | The v1.0.0 executable is unsigned. Verify the source and checksum; do not disable Windows security protections. A checksum alone does not establish publisher identity. |
 
 For reproducible issues, include the version, Windows version, reproduction steps, expected and actual behaviour. Redact sensitive information before submitting logs or screenshots.

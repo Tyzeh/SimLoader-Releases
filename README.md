@@ -6,57 +6,56 @@
 
 <p align="center">Your sim-racing tools. One profile. One click.</p>
 
-Sim Loader is a lightweight Windows application for starting and stopping groups of sim-racing companion apps. Build reusable profiles, launch the tools you need together and keep the launcher out of the way in the system tray.
+Sim Loader is a lightweight Windows launcher for managing sim-racing companion applications. Start and stop your tools together, create reusable profiles and keep your launcher out of the way in the system tray.
+
+<p align="center">
+  <a href="https://github.com/Tyzeh/SimLoader-Releases/releases"><strong>Downloads</strong></a> ·
+  <a href="docs/usage.md">Usage guide</a> ·
+  <a href="https://github.com/Tyzeh/SimLoader-Releases/issues">Report an issue</a>
+</p>
 
 ## Download
 
-**Private Alpha development — no public downloads are available yet.**
+The first stable release is v1.0.0. Check the [official Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases) for availability and download the Windows x64 ZIP and its matching SHA-256 checksum.
 
-| Version | Availability |
-| --- | --- |
-| v0.7.19-alpha | Qualified local development build; not available for download |
-| v0.7.10-alpha | Existing historical private prerelease |
-
-Official packages, SHA-256 checksums and release notes are hosted on the [Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases). Do not use third-party downloads. The current private release is unsigned and should not be mistaken for a finished Beta.
+- **Platform:** Windows 11 x64 (tested).
+- **Distribution:** portable, self-contained executable; no installer or separate .NET runtime required.
+- **Signing:** the executable is unsigned. Windows may display a publisher or reputation warning. Verify the official download and checksum; do not disable Windows security protections.
 
 ## Features
 
-The following describes the current v0.7.19 development baseline, not every feature of the older downloadable Alpha.
+- **Profiles** — start and stop groups of applications with one click, or control each app individually.
+- **Shared App Library** — reuse application definitions across profiles and manually detect supported installations of iRacing UI, Trading Paints, Garage 61 launcher, SimHub and Crew Chief.
+- **Launch preferences** — configure arguments, delays, start/stop inclusion, window preferences and optional per-app UAC elevation.
+- **System tray** — switch profiles, start and stop your tools, and keep the launcher out of sight.
+- **External controls** — Windows shortcuts and command-line actions for compatible external launchers.
+- **Personalization** — dark interface, Grid/List layouts, adjustable UI scale and custom icons.
+- **Maintenance** — local configuration backups, filtered logs and manual update checks.
 
-- **Profiles:** reusable applications, individual Start/Stop, independent profile inclusion, configurable delays and launch arguments.
-- **App Library:** shared app definitions and manual discovery of supported installed apps.
-- **System tray:** quick profile switching and Start/Stop controls without opening the main window.
-- **External controls:** native Windows shortcuts and command-line actions.
-- **Personalization:** custom icons, Grid/List views and adjustable UI scale.
-- **Maintenance:** local configuration backups, filtered operation logs and manual release checks.
-- **Optional elevation:** request Windows administrator privileges for individual apps when needed.
+Other applications can be added manually. Sim Loader is an independent utility and is not affiliated with the simulator or companion-app developers.
 
 ## Getting started
 
-When an approved build is available:
+1. Download the Windows x64 ZIP and matching checksum from the official Releases page.
+2. Verify the ZIP checksum and extract it into a permanent folder, for example %LOCALAPPDATA%\Programs\Sim Loader.
+3. Run Sim Loader.exe as a normal user.
+4. Create a profile and add your companion applications.
+5. Review the start/stop inclusion settings, then use Start Profile or Stop Profile.
 
-1. Download the Windows x64 ZIP and matching checksum from Releases.
-2. Verify the ZIP checksum before extracting it to a permanent folder, such as `%LOCALAPPDATA%\Programs\Sim Loader`.
-3. Run `Sim Loader.exe` as a normal user.
-4. Create or select a profile and add the companion apps you want to manage.
-5. Review start/stop inclusion and launch preferences, then use **Start Profile** or **Stop Profile**.
+Keep the executable in the same location if you use Windows startup or external shortcuts. Stop Profile may close a matching application that was already running. Save your work first; optional force termination can lose unsaved data.
 
-The portable distribution includes the .NET 10 runtime. No separate .NET installation or installer is required. Windows 11 x64 is the tested desktop platform. Keep the executable in a consistent location if you use shortcuts or Windows startup integration.
+Read the [usage guide](docs/usage.md) for checksum verification, tray controls, shortcuts, backup and update instructions.
 
-See the [usage guide](docs/usage.md) for the current interface, safety considerations, external commands, backup and update instructions.
+## Updates and privacy
 
-## Data and privacy
+Manual Check for Updates opens compatible newer releases in the browser; downloads and installation are manual. There is no background update polling or application telemetry. The update check contacts the official GitHub releases API over HTTPS, sending the installed version in its User-Agent and ordinary connection metadata.
 
-Active app data is stored locally in `%LOCALAPPDATA%\Sim Loader`. Upgrading from earlier Roaming-based Alpha builds uses a verified copy migration; the original legacy data is retained. Export a configuration backup before changing versions.
-
-Manual **Check for Updates** contacts the official GitHub releases API over HTTPS, sending the installed version in its User-Agent and ordinary connection metadata to GitHub. There is no background update polling, automatic download or installation, or application telemetry. While this repository is private, unauthenticated in-app checks may report that release information is unavailable.
-
-## Development status
-
-The UI milestone has passed targeted local qualification in v0.7.19-alpha. Reliability, security and performance review, fresh-user testing, complete Beta regression, distribution documentation and public update verification remain outstanding.
+Settings, logs and custom icons are stored locally in %LOCALAPPDATA%\Sim Loader. Export a configuration backup before upgrading. Daily log writes are capped at 5 MiB per file, and dated logs outside the most recent 30 calendar days are pruned at startup.
 
 ## Feedback
 
-When this repository is made public, use [Issues](https://github.com/Tyzeh/SimLoader-Releases/issues) to report reproducible problems. Include the Sim Loader version, Windows version and steps to reproduce. Remove personal paths, account details and sensitive information from logs or screenshots.
+Report reproducible issues through [GitHub Issues](https://github.com/Tyzeh/SimLoader-Releases/issues). Include your Sim Loader version, Windows version, steps to reproduce and expected/actual behaviour. Remove personal paths, account details and sensitive information from screenshots or logs.
+
+The first release has passed targeted Windows 11 x64 testing. Exhaustive hardware, Windows-version, cross-session and recovery compatibility has not been established.
 
 Developed by **Ty Nethercott (Tyzeh)**. © 2026 Ty Nethercott.

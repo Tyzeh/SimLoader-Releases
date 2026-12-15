@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem with Sim Loader.
+title: "[Bug]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Sim Loader version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (optional)
+      description: Remove personal paths, account details and other sensitive information before sharing.
