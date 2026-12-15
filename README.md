@@ -22,6 +22,25 @@ The first stable release is v1.0.0. Check the [official Releases page](https://g
 - **Distribution:** portable, self-contained executable; no installer or separate .NET runtime required.
 - **Signing:** the executable is unsigned. Windows may display a publisher or reputation warning. Verify the official download and checksum; do not disable Windows security protections.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/profiles-list.png" alt="Sim Loader v1.0.0 — iRacing profile in List view" width="900">
+</p>
+
+<p align="center"><em>Manage all your sim-racing companion applications in one profile.</em></p>
+
+| Grid view | App Library |
+| :---: | :---: |
+| [![Grid view](assets/profiles-grid.png)](assets/profiles-grid.png) | [![App Library](assets/app-library.png)](assets/app-library.png) |
+
+<details>
+<summary>View Settings</summary>
+
+![Sim Loader settings, including startup, tray, appearance and maintenance](assets/settings.png)
+
+</details>
+
 ## Features
 
 - **Profiles** — start and stop groups of applications with one click, or control each app individually.
