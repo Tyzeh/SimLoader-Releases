@@ -22,6 +22,10 @@ Download the latest stable Windows x64 ZIP and its matching SHA-256 checksum fro
 - **Distribution:** portable, self-contained executable; no installer or separate .NET runtime required.
 - **Signing:** the executable is unsigned. Windows may display a publisher or reputation warning. Verify the official download and checksum; do not disable Windows security protections.
 
+## Updating to v1.0.2
+
+[Read the changes](docs/v1.0.2-release-notes.md) and confirm the version on the [Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases). To upgrade from v1.0.1, exit Sim Loader from its tray menu and replace `Sim Loader.exe` in the same folder. Your existing profiles, settings and shortcuts carry over.
+
 ## Screenshots
 
 <p align="center">
@@ -55,15 +59,17 @@ Other applications can be added manually. Sim Loader is an independent utility a
 
 ## Steam integration (v1.0.1 or newer)
 
-Launch Sim Loader in the tray and start a configured profile directly from Steam's Play button. Set up the profile first and use the actual permanent executable path and profile name in your Steam launch options:
+Use Steam’s Play button to start your simulator and companion apps together. Include the simulator UI in your profile.
+
+**In v1.0.2**, open **Profiles → … → Create Shortcuts**, select **Start Profile**, choose the profile and optionally select **Start in system tray**. Click **Copy Steam Options** and paste the result into the game’s **Properties → Launch Options** in Steam.
+
+For manual setup from v1.0.1 onwards, substitute your permanent path and profile name in this example.
 
 ```text
 "C:\Tools\Sim Loader\Sim Loader.exe" --start-profile "iRacing" --tray -- %command%
 ```
 
-The trailing Steam arguments are ignored; Sim Loader starts the applications configured in the profile, not the original Steam command. Exit Sim Loader before pressing Play for Steam running-status tracking. If Sim Loader is already running, the profile and tray command still work, but Steam may continue to show Play. Accumulated playtime has not been independently verified.
-
-Requires v1.0.1 or newer; check [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for availability. See the [usage guide](docs/usage.md#steam-integration-v101-or-newer) for setup and restoring normal Steam launch options.
+Sim Loader starts the apps in your profile and ignores the trailing Steam command. Exit Sim Loader before pressing Play if you want Steam to show Running. With an existing instance, Steam may still show Play. See the [usage guide](docs/usage.md#steam-integration-v101-or-newer) for details and how to undo the change.
 
 ## Getting started
 
@@ -87,6 +93,6 @@ Settings, logs and custom icons are stored locally in %LOCALAPPDATA%\Sim Loader.
 
 Report reproducible issues through [GitHub Issues](https://github.com/Tyzeh/SimLoader-Releases/issues). Include your Sim Loader version, Windows version, steps to reproduce and expected/actual behaviour. Remove personal paths, account details and sensitive information from screenshots or logs.
 
-The first release has passed targeted Windows 11 x64 testing. Exhaustive hardware, Windows-version, cross-session and recovery compatibility has not been established.
+Testing includes profile and tray controls and Steam integration on Windows 11 x64. Exhaustive hardware, Windows-version, cross-session and recovery compatibility has not been established.
 
 Developed by **Ty Nethercott (Tyzeh)**. © 2026 Ty Nethercott.

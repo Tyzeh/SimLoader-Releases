@@ -1,6 +1,6 @@
 # Sim Loader — Usage guide
 
-This guide covers v1.0.0 and v1.0.1. Features requiring v1.0.1 are identified below. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads and availability.
+This guide covers v1.0.0 through v1.0.2. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads and availability.
 
 ## Profiles and App Library
 
@@ -12,7 +12,9 @@ The pencil icon edits shared app details (name, executable, default arguments an
 
 Use the individual Start/Stop buttons or the profile-wide actions. Start and stop inclusion are independent. For example, a companion app started by another launcher can be excluded from Start Profile but included in Stop Profile if its actual executable is configured.
 
-Review stop inclusion before stopping a profile: it may close matching apps that were already running. Save work first. Force termination after the configured graceful-close timeout can lose unsaved work. Window launch preferences are requests; apps may not honour them. Optional Run as administrator requests Windows UAC consent for that app. Windows may deny stop access to elevated or otherwise restricted apps; close them normally yourself rather than bypassing permissions.
+From v1.0.2, cards show a label when an app takes part in only one profile action or is controlled manually. **Profile stop only** is useful for agents that launch automatically with another app. Ordinary apps included in both actions have no extra label.
+
+Review stop inclusion before stopping a profile because it may close matching apps that were already running. Save work first. Force termination after the configured graceful-close timeout can lose unsaved work. Window launch preferences are requests; apps may not honour them. Optional Run as administrator requests Windows UAC consent for that app. Windows may deny stop access to elevated or otherwise restricted apps; close them normally yourself rather than bypassing permissions.
 
 ## System tray and startup
 
@@ -43,17 +45,17 @@ For external tools that accept an executable and arguments separately, use the e
 ## Steam integration (v1.0.1 or newer)
 
 1. Create a profile containing the simulator UI and the companion apps you want to start. Review executable paths, arguments and start/stop inclusion.
-2. Keep Sim Loader in a permanent folder and fully exit its running instance.
-3. In Steam, open the game's Properties and enter the following in Launch Options, substituting your actual executable path and profile name.
+2. Run Sim Loader from its permanent folder. In v1.0.2, open **Profiles → … → Create Shortcuts**. Choose **Start Profile**, select the profile, tick **Start in system tray** if desired, then click **Copy Steam Options**. **Copy Command** creates the regular command without the Steam suffix.
+3. Exit Sim Loader from the tray. In Steam, open the game’s **Properties → Launch Options**. Save any existing options before replacing them. Paste the copied line. For v1.0.1, enter the following example with your actual path and profile name.
 
 ```text
 "C:\Tools\Sim Loader\Sim Loader.exe" --start-profile "iRacing" --tray -- %command%
 ```
 
-4. Press Play. Sim Loader starts the configured profile and requests tray hiding. Your saved Start minimized setting need not be enabled.
+4. Press Play. Sim Loader starts your profile and hides in the tray if selected. Your saved Start minimized setting need not be enabled.
 5. To end the session, save work, use Stop Profile as appropriate and fully exit Sim Loader from its tray menu.
 
-The explicit `--` separator before `%command%` is required. The trailing launcher payload is ignored, not executed or forwarded to the managed apps. This replaces Steam's normal launch invocation with the configured profile; it is not a universal game-launch or Steam argument passthrough mechanism. Tested with iRacing on Windows 11 x64. When Sim Loader is already running, the command still starts the profile and requests hiding, but Steam may not register the session as Running. Cold launch is recommended for Steam running-status tracking; accumulated playtime has not been independently verified. Clear the custom Steam Launch Options to return to the game's normal Steam launch behaviour.
+The explicit `--` separator before `%command%` is required. The trailing launcher payload is ignored, not executed or forwarded to the managed apps. This replaces Steam's normal launch invocation with the configured profile; it is not a universal game-launch or Steam argument passthrough mechanism. Tested with iRacing on Windows 11 x64. When Sim Loader is already running, the command still starts the profile and requests hiding, but Steam may not register the session as Running. Cold launch is recommended for Steam running-status tracking; accumulated playtime has not been independently verified. Restore any previous Launch Options or clear the field to return to Steam’s default launch behaviour.
 
 ## Backup, update and rollback
 
@@ -69,7 +71,7 @@ Active settings, logs and managed icons live in `%LOCALAPPDATA%\Sim Loader`, ind
 Example checksum command (use the actual downloaded filename):
 
 ```powershell
-Get-FileHash -LiteralPath ".\SimLoader_v1.0.0-win-x64.zip" -Algorithm SHA256
+Get-FileHash -LiteralPath ".\SimLoader_v1.0.2-win-x64.zip" -Algorithm SHA256
 ```
 
 Compare the complete reported hash with the official corresponding checksum. Configuration backups use the `.slbackup` extension. Import replaces the active configuration; export your current configuration first. Older builds can discard settings they do not understand even when the schema number is unchanged. For rollback, keep the matching earlier configuration backup and executable.
@@ -77,6 +79,8 @@ Compare the complete reported hash with the official corresponding checksum. Con
 Manual Check for Updates is in **Settings → Maintenance → Updates**. A newer compatible release can be opened in the browser; the app does not download or install it. An update check requires internet access to the official GitHub release endpoint.
 
 ## Logs and troubleshooting
+
+A warning that an app did not close gracefully means it was still running at the configured timeout. With forced termination enabled, Sim Loader checks the executable identity before requesting termination. Check the next entry for the result. Let saves and uploads finish before stopping a profile.
 
 Use Logs to inspect operation messages and filter by severity. Copy all includes entries hidden by the active filter; Copy visible copies matching entries. Clear view clears only the in-memory view, not the saved log files. The in-memory log holds up to 500 entries. Daily log writes are capped at 5 MiB per file, and dated logs outside the most recent 30 calendar days are pruned at startup. Redact sensitive paths and other personal details before sharing logs.
 
