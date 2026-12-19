@@ -1,98 +1,79 @@
 <p align="center">
-  <img src="assets/SimLoader.png" alt="Sim Loader logo" width="96">
+  <img src="assets/SimLoader.png" alt="" width="88">
 </p>
 
 <h1 align="center">Sim Loader</h1>
-
-<p align="center">Your sim-racing tools. One profile. One click.</p>
-
-Sim Loader is a lightweight Windows launcher for managing sim-racing companion applications. Start and stop your tools together, create reusable profiles and keep your launcher out of the way in the system tray.
+<p align="center"><strong>Your sim-racing tools. One profile. One click.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Tyzeh/SimLoader-Releases/releases"><strong>Downloads</strong></a> ·
+  <a href="https://github.com/Tyzeh/SimLoader-Releases/releases/download/v1.0.2/SimLoader_v1.0.2-win-x64.zip"><strong>Download v1.0.2 for Windows x64</strong></a> ·
+  <a href="https://github.com/Tyzeh/SimLoader-Releases/releases/download/v1.0.2/SimLoader_v1.0.2-win-x64.zip.sha256">SHA-256</a> ·
+  <a href="https://github.com/Tyzeh/SimLoader-Releases/releases">All releases</a>
+</p>
+
+<p align="center">
   <a href="docs/usage.md">Usage guide</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/Tyzeh/SimLoader-Releases/issues">Report an issue</a>
 </p>
 
-## Download
-
-Download the latest stable Windows x64 ZIP and its matching SHA-256 checksum from the [official Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases/latest). Previous stable releases remain available on the Releases page.
-
-- **Platform:** Windows 11 x64 (tested).
-- **Distribution:** portable, self-contained executable; no installer or separate .NET runtime required.
-- **Signing:** the executable is unsigned. Windows may display a publisher or reputation warning. Verify the official download and checksum; do not disable Windows security protections.
-
-## Updating to v1.0.2
-
-[Read the changes](docs/v1.0.2-release-notes.md) and confirm the version on the [Releases page](https://github.com/Tyzeh/SimLoader-Releases/releases). To upgrade from v1.0.1, exit Sim Loader from its tray menu and replace `Sim Loader.exe` in the same folder. Your existing profiles, settings and shortcuts carry over.
-
-## Screenshots
+Start iRacing, Trading Paints and Garage 61 together from Steam’s **Play** button or a desktop shortcut. Sim Loader can stay in the system tray while you race. When you finish, **Stop Profile** closes the apps you’ve chosen.
 
 <p align="center">
-  <img src="assets/profiles-list.png" alt="Sim Loader v1.0.0 — iRacing profile in List view" width="900">
+  <a href="assets/profiles-list.png"><img src="assets/profiles-list.png" alt="Sim Loader v1.0.2 in List view with four iRacing apps and Garage 61 Agent set to Profile stop only" width="960"></a>
 </p>
 
-<p align="center"><em>Manage all your sim-racing companion applications in one profile.</em></p>
+## Get started
 
-| Grid view | App Library |
+1. Download the ZIP and [verify its checksum](docs/usage.md#backup-update-and-rollback). Extract `Sim Loader.exe` into a permanent folder. The portable build includes the .NET runtime.
+2. Run Sim Loader as a normal user. Choose a profile and select **+ Add Apps**. Use **Detect Apps** to find supported tools or browse for an executable.
+3. Choose which apps to start and stop, then click **Start Profile**. Each app also has individual controls.
+
+**Upgrading from v1.0.1?** Export a backup in Settings, exit Sim Loader from the tray and replace the executable in its existing folder. Your profiles and shortcuts carry over. [See what changed in v1.0.2](docs/v1.0.2-release-notes.md).
+
+**Windows 11 x64** · The executable is unsigned. Windows may display an unknown publisher or reputation warning. Use the official download, check the hash and keep Windows security protections enabled.
+
+## Set up Steam
+
+Include the simulator UI in your profile. In v1.0.2, open **Profiles → … → Create Shortcuts**, choose **Start Profile** and select your profile. Tick **Start in system tray** if you want Sim Loader to stay out of sight.
+
+Click **Copy Steam Options**. Save any existing options, then paste the copied line into the game’s **Properties → Launch Options** in Steam.
+
+Sim Loader launches the apps in your profile and ignores the trailing Steam command. If Sim Loader is already running, Steam may still show **Play**. Exit Sim Loader before launching for Steam’s **Running** indicator. [Manual setup and rollback](docs/usage.md#steam-integration-v101-or-newer).
+
+## Choose what starts and stops
+
+If Garage 61 already starts its agent, include the launcher in both profile actions. Set the agent to **Profile stop only** so Sim Loader can close it without starting a second copy.
+
+Save your work and let uploads finish before stopping a profile. **Stop Profile** can close matching apps that were already running. Forced termination after a timeout can discard unsaved changes.
+
+| Grid view | Settings |
 | :---: | :---: |
-| [![Grid view](assets/profiles-grid.png)](assets/profiles-grid.png) | [![App Library](assets/app-library.png)](assets/app-library.png) |
+| [![The iRacing profile in Grid view](assets/profiles-grid.png)](assets/profiles-grid.png) | [![Tray, shutdown, appearance and maintenance settings](assets/settings.png)](assets/settings.png) |
 
 <details>
-<summary>View Settings</summary>
+<summary>App Library and profile options</summary>
 
-![Sim Loader settings, including startup, tray, appearance and maintenance](assets/settings.png)
+Reuse an app in several profiles. Edit its executable and icon once in the shared library, then choose arguments, delays, launch preferences and optional administrator access per profile.
+
+**Detect Apps** supports iRacing UI, Trading Paints, Garage 61, SimHub and Crew Chief. Review detected paths before adding them. You can add other apps manually.
+
+![Shared App Library in v1.0.0 with personal folder names hidden](assets/app-library.png)
 
 </details>
 
-## Features
-
-- **Profiles** — start and stop groups of applications with one click, or control each app individually.
-- **Shared App Library** — reuse application definitions across profiles and manually detect supported installations of iRacing UI, Trading Paints, Garage 61 launcher, SimHub and Crew Chief.
-- **Launch preferences** — configure arguments, delays, start/stop inclusion, window preferences and optional per-app UAC elevation.
-- **System tray** — switch profiles, start and stop your tools, and keep the launcher out of sight.
-- **External controls** — Windows shortcuts and command-line actions for compatible external launchers.
-- **Personalization** — dark interface, Grid/List layouts, adjustable UI scale and custom icons.
-- **Maintenance** — local configuration backups, filtered logs and manual update checks.
-
-Other applications can be added manually. Sim Loader is an independent utility and is not affiliated with the simulator or companion-app developers.
-
-## Steam integration (v1.0.1 or newer)
-
-Use Steam’s Play button to start your simulator and companion apps together. Include the simulator UI in your profile.
-
-**In v1.0.2**, open **Profiles → … → Create Shortcuts**, select **Start Profile**, choose the profile and optionally select **Start in system tray**. Click **Copy Steam Options** and paste the result into the game’s **Properties → Launch Options** in Steam.
-
-For manual setup from v1.0.1 onwards, substitute your permanent path and profile name in this example.
-
-```text
-"C:\Tools\Sim Loader\Sim Loader.exe" --start-profile "iRacing" --tray -- %command%
-```
-
-Sim Loader starts the apps in your profile and ignores the trailing Steam command. Exit Sim Loader before pressing Play if you want Steam to show Running. With an existing instance, Steam may still show Play. See the [usage guide](docs/usage.md#steam-integration-v101-or-newer) for details and how to undo the change.
-
-## Getting started
-
-1. Download the Windows x64 ZIP and matching checksum from the official Releases page.
-2. Verify the ZIP checksum and extract it into a permanent folder, for example %LOCALAPPDATA%\Programs\Sim Loader.
-3. Run Sim Loader.exe as a normal user.
-4. Create a profile and add your companion applications.
-5. Review the start/stop inclusion settings, then use Start Profile or Stop Profile.
-
-Keep the executable in the same location if you use Windows startup or external shortcuts. Stop Profile may close a matching application that was already running. Save your work first; optional force termination can lose unsaved data.
-
-Read the [usage guide](docs/usage.md) for checksum verification, tray controls, shortcuts, backup and update instructions.
-
 ## Updates and privacy
 
-Manual Check for Updates opens compatible newer releases in the browser; downloads and installation are manual. There is no background update polling or application telemetry. The update check contacts the official GitHub releases API over HTTPS, sending the installed version in its User-Agent and ordinary connection metadata.
+**Check for Updates** contacts the official GitHub releases API and sends the installed version in the User-Agent along with ordinary connection metadata. Downloads and installation are manual. Sim Loader has no background update polling or application telemetry.
 
-Settings, logs and custom icons are stored locally in %LOCALAPPDATA%\Sim Loader. Export a configuration backup before upgrading. Daily log writes are capped at 5 MiB per file, and dated logs outside the most recent 30 calendar days are pruned at startup.
+Settings, icons and logs stay in `%LOCALAPPDATA%\Sim Loader`. Daily log files are capped at 5 MiB. Sim Loader removes dated logs older than the 30-day retention window at startup. [Backup and restore instructions](docs/usage.md#backup-update-and-rollback).
 
-## Feedback
+## Support
 
-Report reproducible issues through [GitHub Issues](https://github.com/Tyzeh/SimLoader-Releases/issues). Include your Sim Loader version, Windows version, steps to reproduce and expected/actual behaviour. Remove personal paths, account details and sensitive information from screenshots or logs.
+[Report an issue](https://github.com/Tyzeh/SimLoader-Releases/issues) with your Sim Loader version, Windows version, steps to reproduce and expected and actual behaviour. Remove personal information from screenshots and logs.
 
-Testing includes profile and tray controls and Steam integration on Windows 11 x64. Exhaustive hardware, Windows-version, cross-session and recovery compatibility has not been established.
+Tested on Windows 11 x64 with iRacing. Compatibility with every simulator, display configuration and Windows environment is unverified.
+
+Sim Loader is an independent utility with no affiliation to the simulator or companion app developers.
 
 Developed by **Ty Nethercott (Tyzeh)**. © 2026 Ty Nethercott.

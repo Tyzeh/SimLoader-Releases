@@ -1,4 +1,6 @@
-# Sim Loader — Usage guide
+# Sim Loader usage guide
+
+[Overview](../README.md) · [Changelog](../CHANGELOG.md) · [Latest download](https://github.com/Tyzeh/SimLoader-Releases/releases/latest)
 
 This guide covers v1.0.0 through v1.0.2. See [Releases](https://github.com/Tyzeh/SimLoader-Releases/releases) for official downloads and availability.
 
@@ -55,7 +57,11 @@ For external tools that accept an executable and arguments separately, use the e
 4. Press Play. Sim Loader starts your profile and hides in the tray if selected. Your saved Start minimized setting need not be enabled.
 5. To end the session, save work, use Stop Profile as appropriate and fully exit Sim Loader from its tray menu.
 
-The explicit `--` separator before `%command%` is required. The trailing launcher payload is ignored, not executed or forwarded to the managed apps. This replaces Steam's normal launch invocation with the configured profile; it is not a universal game-launch or Steam argument passthrough mechanism. Tested with iRacing on Windows 11 x64. When Sim Loader is already running, the command still starts the profile and requests hiding, but Steam may not register the session as Running. Cold launch is recommended for Steam running-status tracking; accumulated playtime has not been independently verified. Restore any previous Launch Options or clear the field to return to Steam’s default launch behaviour.
+Keep the `--` separator before `%command%`. Sim Loader ignores the trailing launcher arguments and starts the apps in your profile. Include the simulator UI itself in that profile.
+
+**Steam status** — If Sim Loader is already running, the profile starts but Steam may continue to show **Play**. Exit Sim Loader before pressing **Play** for running status. Accumulated playtime has not been independently verified.
+
+**Undo the change** — Restore your previous Launch Options or clear the field to use Steam’s default behaviour.
 
 ## Backup, update and rollback
 
@@ -68,13 +74,15 @@ Active settings, logs and managed icons live in `%LOCALAPPDATA%\Sim Loader`, ind
 5. Keep the previous executable separately for rollback, then extract the replacement into the permanent application folder.
 6. Launch and verify profiles, application paths and settings.
 
-Example checksum command (use the actual downloaded filename):
+Run this command in PowerShell from the download folder. Substitute the actual ZIP filename if needed.
 
 ```powershell
 Get-FileHash -LiteralPath ".\SimLoader_v1.0.2-win-x64.zip" -Algorithm SHA256
 ```
 
-Compare the complete reported hash with the official corresponding checksum. Configuration backups use the `.slbackup` extension. Import replaces the active configuration; export your current configuration first. Older builds can discard settings they do not understand even when the schema number is unchanged. For rollback, keep the matching earlier configuration backup and executable.
+Open the matching `.sha256` file in a text editor and compare all 64 characters of the hash, ignoring letter case. If they differ, stop and download both files again from the same official release.
+
+ Configuration backups use the `.slbackup` extension. Import replaces the active configuration; export your current configuration first. Older builds can discard settings they do not understand even when the schema number is unchanged. For rollback, keep the matching earlier configuration backup and executable.
 
 Manual Check for Updates is in **Settings → Maintenance → Updates**. A newer compatible release can be opened in the browser; the app does not download or install it. An update check requires internet access to the official GitHub release endpoint.
 
